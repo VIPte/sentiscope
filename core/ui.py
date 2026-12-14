@@ -48,6 +48,38 @@ def apply_global_styles() -> None:
     .stButton>button[kind="primary"]:disabled,.stButton>button[kind="primary"]:disabled *{background:#56696d;border-color:#56696d;color:#ffffff!important}
     hr{border-color:var(--ss-line)}
     .stPageLink a{color:var(--ss-teal)}
+    :root{color-scheme:light;accent-color:#127a6e}
+    [data-testid="stSidebarNav"]{display:none!important}
+    [data-testid="stSidebarUserContent"]{padding-top:1.6rem}
+    [data-testid="stHeader"]{background:transparent!important}
+    [data-testid="stHeader"] *{color:var(--ss-ink)!important}
+    [data-testid="stVerticalBlock"]{gap:1.1rem}
+    [data-testid="stWidgetLabel"] p{font-size:.9rem;font-weight:600;margin-bottom:.15rem}
+    [data-baseweb="textarea"],[data-baseweb="input"],[data-baseweb="select"]>div{background:#ffffff!important;border:1px solid var(--ss-line)!important;border-radius:12px!important;transition:border-color .15s,box-shadow .15s}
+    [data-baseweb="textarea"]{min-height:9.5rem}
+    [data-baseweb="textarea"] textarea,[data-baseweb="input"] input{background:#ffffff!important;color:var(--ss-ink)!important;padding:.85rem 1rem!important}
+    [data-baseweb="select"]>div{min-height:2.9rem;padding-left:.35rem}
+    [data-baseweb="textarea"]:focus-within,[data-baseweb="input"]:focus-within,[data-baseweb="select"]>div:focus-within{border-color:var(--ss-teal)!important;box-shadow:0 0 0 3px rgba(18,122,110,.14)}
+    textarea::placeholder,input::placeholder{color:#8a9da0!important;opacity:1}
+    [data-baseweb="tag"]{background:rgba(18,122,110,.12)!important;border-radius:8px!important;padding:.1rem .35rem}
+    [data-baseweb="tag"] *{color:var(--ss-teal)!important;font-weight:600}
+    [data-baseweb="popover"] [data-baseweb="menu"],[data-baseweb="popover"] ul{background:#ffffff!important;border:1px solid var(--ss-line);border-radius:12px}
+    [data-baseweb="popover"] li:hover,[data-baseweb="popover"] li[aria-selected="true"]{background:rgba(18,122,110,.08)!important}
+    .stButton>button[kind="secondary"],.stButton>button[kind="secondary"] *{background:#ffffff;color:var(--ss-ink)!important}
+    .stButton>button[kind="secondary"]{border:1px solid var(--ss-line);padding:.5rem 1rem;transition:border-color .15s,box-shadow .15s}
+    .stButton>button[kind="secondary"]:hover{border-color:var(--ss-teal);box-shadow:0 4px 14px rgba(18,122,110,.12)}
+    .stButton>button[kind="primary"]{padding:.5rem 1.4rem;box-shadow:0 6px 16px rgba(18,122,110,.22)}
+    [data-testid="stFileUploaderDropzone"]{background:#f4faf9!important;border:1.5px dashed rgba(18,122,110,.4)!important;border-radius:14px!important;padding:1.6rem 1.4rem!important}
+    [data-testid="stFileUploaderDropzone"] *{color:var(--ss-ink)!important}
+    [data-testid="stFileUploaderDropzone"] small{color:var(--ss-muted)!important}
+    [data-testid="stFileUploaderDropzone"] button{background:#ffffff!important;border:1px solid var(--ss-line)!important;border-radius:9px!important}
+    [data-testid="stExpander"]{background:#ffffff;border:1px solid var(--ss-line);border-radius:12px;overflow:hidden}
+    [data-testid="stExpander"] details{border:none!important}
+    .stPageLink a{padding:.55rem .8rem;border-radius:10px;font-weight:500;text-decoration:none}
+    .stPageLink a:hover{background:rgba(18,122,110,.08)}
+    .stPageLink a[aria-current="page"]{background:rgba(18,122,110,.13);font-weight:700}
+    .ss-panel,.ss-card,[data-testid="stMetric"]{transition:box-shadow .15s,border-color .15s}
+    .ss-card:hover{border-color:rgba(18,122,110,.35)}
     @media(max-width:640px){[data-testid="stHorizontalBlock"]:has(.ss-card){flex-direction:column}.block-container{padding:2rem 1rem 2rem}h1{font-size:1.9rem!important}.ss-card{min-height:0}}
     </style>""", unsafe_allow_html=True)
 
