@@ -10,7 +10,7 @@ import streamlit as st
 from core.models import MODEL_SPECS, available_models, is_model_available
 from core.preprocess import detect_language
 
-SENTIMENT_COLORS = {"positive": "#286d65", "neutral": "#6d7f7c", "negative": "#b42323"}
+SENTIMENT_COLORS = {"positive": "#15935f", "neutral": "#64748b", "negative": "#d03b3b"}
 
 
 def apply_global_styles() -> None:
@@ -18,34 +18,34 @@ def apply_global_styles() -> None:
     st.markdown("""<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap' rel='stylesheet'>
     <style>
     @font-face{font-family:'SentiScope Arabic';src:url('/app/static/fonts/NotoSansArabic-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-    :root{--ss-ink:#172c2b;--ss-muted:#6d7f7c;--ss-teal:#286d65;--ss-line:color-mix(in srgb,#6d7f7c 22%,transparent);--ss-positive:#286d65;--ss-neutral:#6d7f7c;--ss-negative:#b42323
+    :root{--ss-ink:#0d2b2e;--ss-muted:#56696d;--ss-teal:#127a6e;--ss-line:color-mix(in srgb,#56696d 22%,transparent);--ss-positive:#15935f;--ss-neutral:#64748b;--ss-negative:#d03b3b
 }
     html,body,[class*="css"],.stApp :not(svg):not(path){font-family:'DM Sans','SentiScope Arabic',sans-serif!important;color:var(--ss-ink)}
-    .stApp{background:#ffffff}.block-container{max-width:1320px;padding-top:3rem;padding-bottom:3rem}
-    [data-testid="stSidebar"]{background:#ffffff;border-right:1px solid var(--ss-line)}
-    h1{font-size:2.3rem!important;letter-spacing:-.055em;font-weight:700!important;color:#172c2b}
-    h2,h3{letter-spacing:-.025em;color:#172c2b}
-    .ss-eyebrow{font-size:.875rem;font-weight:700;letter-spacing:.13em;color:#286d65;margin-bottom:.35rem}
+    .stApp{background:linear-gradient(180deg,#eaf5f3 0%,#f6faf9 360px,#ffffff 760px)}.block-container{max-width:1320px;padding-top:3rem;padding-bottom:3rem}
+    [data-testid="stSidebar"]{background:#f1f8f6;border-right:1px solid var(--ss-line)}
+    h1{font-size:2.3rem!important;letter-spacing:-.055em;font-weight:700!important;color:#0d2b2e}
+    h2,h3{letter-spacing:-.025em;color:#0d2b2e}
+    .ss-eyebrow{font-size:.875rem;font-weight:700;letter-spacing:.13em;color:#127a6e;margin-bottom:.35rem}
     .ss-card{background:white;border:1px solid var(--ss-line);border-radius:15px;padding:1.4rem;min-height:210px;box-shadow:0 8px 24px rgba(23,44,43,.035)}
-    .ss-card-index{font-family:'DM Sans',sans-serif;color:#286d65;font-size:.875rem;letter-spacing:.06em;font-weight:700;background:rgba(40,109,101,.08);width:max-content;padding:.45rem .6rem;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
-    .ss-card h3{font-size:1.15rem;margin:0 0 .5rem}.ss-card p{font-size:.94rem;line-height:1.55;color:#6d7f7c;margin:0}
-    .ss-home-note{display:flex;flex-direction:column;gap:.25rem;background:rgba(40,109,101,.08);border:1px solid rgba(40,109,101,.16);border-radius:12px;padding:1rem 1.2rem;margin-top:1.4rem;color:#286d65}
-    .ss-home-note span{font-size:.9rem;color:#6d7f7c}
+    .ss-card-index{font-family:'DM Sans',sans-serif;color:#127a6e;font-size:.875rem;letter-spacing:.06em;font-weight:700;background:rgba(18,122,110,.08);width:max-content;padding:.45rem .6rem;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+    .ss-card h3{font-size:1.15rem;margin:0 0 .5rem}.ss-card p{font-size:.94rem;line-height:1.55;color:#56696d;margin:0}
+    .ss-home-note{display:flex;flex-direction:column;gap:.25rem;background:rgba(18,122,110,.08);border:1px solid rgba(18,122,110,.16);border-radius:12px;padding:1rem 1.2rem;margin-top:1.4rem;color:#127a6e}
+    .ss-home-note span{font-size:.9rem;color:#56696d}
     .ss-panel{background:white;border:1px solid var(--ss-line);border-radius:14px;padding:1.1rem 1.2rem}
     .ss-badge{display:inline-flex;align-items:center;padding:.3rem .68rem;border-radius:999px;font-size:.875rem;font-weight:700;text-transform:capitalize}
-    .ss-language{font-family:'SentiScope Arabic','DM Sans',sans-serif;background:rgba(40,109,101,.08);color:#286d65;border-radius:999px;padding:.25rem .65rem;font-weight:700;font-size:.875rem}
+    .ss-language{font-family:'SentiScope Arabic','DM Sans',sans-serif;background:rgba(18,122,110,.08);color:#127a6e;border-radius:999px;padding:.25rem .65rem;font-weight:700;font-size:.875rem}
     .ss-arabic,[dir=rtl]{font-family:'SentiScope Arabic','DM Sans',sans-serif!important;direction:rtl;text-align:right}
     textarea{font-family:'DM Sans','SentiScope Arabic',sans-serif!important;line-height:1.7!important}
     [data-testid="stDataFrame"]{border:1px solid var(--ss-line);border-radius:10px;overflow:hidden}
     [data-testid="stCaption"]{font-size:.875rem!important}
     [data-testid="stAlert"]{border-radius:12px}
-    [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]){background:rgba(40,109,101,.08)!important;border:1px solid rgba(40,109,101,.16);border-radius:12px}
-    [data-testid="stAlertContentInfo"],[data-testid="stAlertContentInfo"] *{color:#172c2b!important}
+    [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]){background:rgba(18,122,110,.08)!important;border:1px solid rgba(18,122,110,.16);border-radius:12px}
+    [data-testid="stAlertContentInfo"],[data-testid="stAlertContentInfo"] *{color:#0d2b2e!important}
     [data-testid="stMetric"]{background:#fff;border:1px solid var(--ss-line);padding:1rem;border-radius:12px}
     .st-key-dataset_kpis [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:last-child [data-testid="stMetricValue"]{font-size:1.25rem!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
     .stButton>button{border-radius:9px;font-weight:600;min-height:2.6rem}
-    .stButton>button[kind="primary"],.stButton>button[kind="primary"] *{background:#286d65;border-color:#286d65;color:#ffffff!important}
-    .stButton>button[kind="primary"]:disabled,.stButton>button[kind="primary"]:disabled *{background:#6d7f7c;border-color:#6d7f7c;color:#ffffff!important}
+    .stButton>button[kind="primary"],.stButton>button[kind="primary"] *{background:#127a6e;border-color:#127a6e;color:#ffffff!important}
+    .stButton>button[kind="primary"]:disabled,.stButton>button[kind="primary"]:disabled *{background:#56696d;border-color:#56696d;color:#ffffff!important}
     hr{border-color:var(--ss-line)}
     .stPageLink a{color:var(--ss-teal)}
     @media(max-width:640px){[data-testid="stHorizontalBlock"]:has(.ss-card){flex-direction:column}.block-container{padding:2rem 1rem 2rem}h1{font-size:1.9rem!important}.ss-card{min-height:0}}
@@ -83,7 +83,7 @@ def apply_rtl_text_area(label: str, rtl: bool) -> None:
 def render_sidebar() -> None:
     """Render app identity, page links, BYOK controls, and session history."""
     with st.sidebar:
-        st.markdown("<div style='font-size:1.45rem;font-weight:700;letter-spacing:-.06em;color:#172c2b'>◉ SentiScope</div><div style='font-size:.875rem;color:#6d7f7c;margin:.2rem 0 1rem'>Review intelligence</div>", unsafe_allow_html=True)
+        st.markdown("<div style='font-size:1.45rem;font-weight:700;letter-spacing:-.06em;color:#0d2b2e'>◉ SentiScope</div><div style='font-size:.875rem;color:#56696d;margin:.2rem 0 1rem'>Review intelligence</div>", unsafe_allow_html=True)
         st.page_link("app.py", label="Overview")
         st.page_link("pages/1_Analyze.py", label="Analyze")
         st.page_link("pages/2_Dataset.py", label="Dataset")
