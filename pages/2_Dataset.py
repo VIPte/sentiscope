@@ -103,7 +103,7 @@ if uploaded:
                             st.rerun()
                     except Exception:
                         progress.empty()
-                        st.error("Could not analyze this dataset. Check the selected model, provider, and API key, then try again.")
+                        st.error("Could not analyze this dataset. Check that the FastAPI backend is running on port 8000, or verify the selected provider/API key.")
     except Exception as exc:
         st.error(f"Could not read this file. Check the file format and try again. Details: {exc}")
 

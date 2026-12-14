@@ -105,6 +105,16 @@ def predict(text: str, model_id: str, language: str = "auto", credentials: dict[
     chosen_language = language if language in {"en", "ar"} else (detected if detected in {"en", "ar"} else spec["language"] if spec and spec["language"] in {"en", "ar"} else "en")
     if spec is None:
         raise ValueError("Select a valid model.")
+    if model_id.startswith("en-"):
+        import os
+        import requests
+        url = os.environ.get("SENTISCOPE_API_URL", "http://127.0.0.1:8000")
+        response = requests.post(url + "/predict", json={"text": text, "model_id": model_id}, timeout=600)
+        response.raise_for_status()
+        result = response.json()
+        result["language"] = detected
+        result["token_scores"] = _token_scores(text, "en", result["label"])
+        return result
     if spec["family"] == "llm":
         if not credentials or not credentials.get("key"):
             raise ValueError("Add an API key in the sidebar to use LLM (BYOK).")

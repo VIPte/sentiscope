@@ -12,7 +12,6 @@ source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
-
 Open the local URL printed by Streamlit. The app runs in demo mode without model files. Add trained scikit-learn pipelines as `models/{en|ar}-{svm|logistic|knn|xgboost}.joblib`; each must support `predict`, and optionally `predict_proba`. Transformer assets are loaded lazily from Hugging Face on first selection and may require significant memory and network access.
 
 ## API keys

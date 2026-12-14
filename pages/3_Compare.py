@@ -42,7 +42,7 @@ if run:
         st.session_state.compare_results = results
         st.session_state.compare_signature = comparison_signature
     except Exception:
-        st.error("Comparison could not be completed. Check the selected models, provider, and API key, then try again.")
+        st.error("Comparison could not be completed. Check that the FastAPI backend is running on port 8000, or verify the selected provider/API key.")
 
 results = st.session_state.get("compare_results", [])
 if results and st.session_state.get("compare_signature") == comparison_signature:

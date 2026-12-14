@@ -52,5 +52,7 @@ def load_transformer(model_id: str) -> Any | None:
 
 def is_model_available(model_id: str) -> bool:
     """Return whether local model assets are present, without loading them."""
+    if model_id.startswith("en-"):
+        return True  # served by the English inference API
     spec = MODEL_SPECS.get(model_id)
     return bool(spec and spec["family"] == "classical" and (MODEL_DIR / str(spec["loader"])).is_file())

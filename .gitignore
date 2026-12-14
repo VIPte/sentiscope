@@ -75,3 +75,42 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 *.swp
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Model artifacts
+artifacts/
+*.joblib
+*.pkl
+*.npy
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Datasets
+train.csv
+test.csv
+train_clean.csv
+test_clean.csv
+
+# Model cache
+.cache/
+huggingface/
+
+# IDE
+.vscode/
+
+# Logs
+*.log

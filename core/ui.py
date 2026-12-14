@@ -171,7 +171,9 @@ def model_select(label: str, language: str, key: str, *, multi: bool = False) ->
         return [options[item] for item in labels]
     selected = st.selectbox(label, list(options), key=key)
     model_id = options[selected]
-    if MODEL_SPECS[model_id]["family"] == "classical" and not is_model_available(model_id):
+    if model_id.startswith("en-"):
+        st.caption("English inference API · binary sentiment · no demo fallback")
+    elif MODEL_SPECS[model_id]["family"] == "classical" and not is_model_available(model_id):
         st.caption("Demo mode · add a trained model file to enable local inference")
     elif MODEL_SPECS[model_id]["family"] == "transformer":
         st.caption("Transformer weights load on demand; unavailable weights use demo mode.")

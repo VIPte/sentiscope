@@ -65,7 +65,7 @@ with left:
             st.session_state.history = st.session_state.history[:10]
             st.rerun()
         except Exception:
-            st.error("Could not analyze this review. Check the selected model, provider, and API key, then try again.")
+            st.error("Could not analyze this review. Check that the FastAPI backend is running on port 8000, or verify the selected provider/API key.")
 
 with right:
     result = st.session_state.get("analysis_result")
