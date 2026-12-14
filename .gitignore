@@ -90,7 +90,6 @@ __pycache__/
 .streamlit/secrets.toml
 
 # Model artifacts
-artifacts/
 *.joblib
 *.pkl
 *.npy
