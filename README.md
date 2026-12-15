@@ -51,4 +51,4 @@ Place scikit-learn joblib pipeline files in `models/` using the names shown abov
 
 ## Overview
 
-[alt text](./images/image.png)
+[alt text](https://github.com/VIPte/sentiscope/blob/adf5e460a2f426a58cce713664929e4032757104/images/image.png)
