@@ -48,3 +48,7 @@ Open **Use my own API key** in the sidebar. Keys remain in Streamlit session sta
 ## Trained models
 
 Place scikit-learn joblib pipeline files in `models/` using the names shown above. Pipelines should be trained for their language and should return `positive`, `neutral`, or `negative` labels. Avoid loading joblib files from untrusted sources. Transformer models are loaded lazily from their configured Hugging Face model IDs.
+
+## Overview
+
+![overview of the app](./static/!image.png)
