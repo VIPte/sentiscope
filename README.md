@@ -51,4 +51,4 @@ Place scikit-learn joblib pipeline files in `models/` using the names shown abov
 
 ## Overview
 
-![overview of the app](./static/!image.png)
+[alt text](./images/image.png)
